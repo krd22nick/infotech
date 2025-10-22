@@ -41,17 +41,29 @@ class Book extends ActiveRecord
         return [
             [['description', 'isbn', 'photo'], 'default', 'value' => null],
             [['title', 'year', 'author'], 'required'],
-            [['year'], 'integer'],
+            [['year'], 'integer', 'min' => 1000, 'max' => 9999],
             [['description'], 'string'],
-            [['title', 'isbn', 'photo'], 'string', 'max' => 255],
+            [['title', 'photo'], 'string', 'max' => 255],
+            [['isbn'], 'string', 'max' => 17],
+            [['isbn'], 'match', 'pattern' => '/^(?:\d{1}-\d{3}-\d{5}-\d{1}|\d{3}-\d{1}-\d{3}-\d{5}-\d{1})$/', 'message' => 'ISBN должен соответствовать формату ISBN-10 или ISBN-13.'],
             [['author'], 'validateAuthors'], // Кастомная валидация для авторов
         ];
     }
 
     public function validateAuthors($attribute, $params)
     {
-        if (empty($this->$attribute)) {
+        if (!is_array($this->$attribute) || empty($this->$attribute)) {
             $this->addError($attribute, 'Выберите хотя бы одного автора');
+        }
+        if (!is_array($this->$attribute) || empty($this->$attribute)) {
+            $this->addError($attribute, 'At least one author must be selected.');
+            return;
+        }
+        // Проверяем, что все ID авторов существуют
+        foreach ($this->$attribute as $authorId) {
+            if (!Author::findOne($authorId)) {
+                $this->addError($attribute, 'Selected author ID ' . $authorId . ' does not exist.');
+            }
         }
     }
 

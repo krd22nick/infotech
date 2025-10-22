@@ -10,7 +10,11 @@ use yii\helpers\ArrayHelper;
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'phone')->textInput() ?>
+    <?= $form->field($model, 'phone')->textInput([
+        'maxlength' => 11,
+        'placeholder' => 'например 89991112233',
+        'oninput' => 'this.value = this.value.replace(/[^0-9]/g, \'\').slice(0, 11);'
+    ]) ?>
 
     <?= $form->field($model, 'author_id')->dropDownList(ArrayHelper::map($authors, 'id', 'full_name')) ?>
 

@@ -33,7 +33,8 @@ class Subscription extends ActiveRecord
         return [
             [['author_id', 'phone'], 'required'],
             [['author_id'], 'integer'],
-            [['phone'], 'string', 'max' => 255],
+            [['phone'], 'string', 'length' => 11],
+            [['phone'], 'match', 'pattern' => '/^[7-8][0-9]{10}$/', 'message' => 'Телефон должен содержать только цифры и начинаться с 8 или 7.'],
             [['author_id'], 'exist', 'skipOnError' => true, 'targetClass' => Author::class, 'targetAttribute' => ['author_id' => 'id']],
         ];
     }

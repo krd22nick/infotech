@@ -17,7 +17,7 @@ use yii\helpers\ArrayHelper;
 
     <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'year')->textInput() ?>
+    <?= $form->field($model, 'year')->textInput(['oninput' => 'this.value = this.value.replace(/[^0-9]/g, \'\').slice(0, 4);']) ?>
 
     <?= $form->field($model, 'description')->textarea(['rows' => 6]) ?>
 
